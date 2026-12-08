@@ -91,6 +91,33 @@ python -m app.main
 
 See [`docs/setup.md`](docs/setup.md) for Slack app configuration.
 
+## LLM Firewall (optional)
+
+HR Copilot can send every model call through the
+LLM Firewall, a proxy that blocks prompt injection, strips planted
+instructions from retrieved documents, masks personal data in replies, and cuts off
+users who keep attacking. Turn it on with two settings in `.env`:
+
+```bash
+FIREWALL_URL=http://localhost:8080
+FIREWALL_KEY=fw_test_hrcopilot     # the firewall's key for the hr-copilot tenant
+```
+
+The Groq key then lives in the firewall's `.env` (`FW_UPSTREAM_BASE_URL=https://api.groq.com/openai/v1`,
+`FW_UPSTREAM_API_KEY=...`), not here. Leave `FIREWALL_URL` empty to call Groq directly.
+
+What changes in the app:
+
+- Router and generator calls carry the Slack user id (`X-Firewall-User`), so limits and
+  strikes are per person.
+- Retrieved policy text and HRMS results are sent as tool results rather than pasted into
+  the user message, so the firewall treats them as untrusted data and quarantines a
+  poisoned document instead of blocking the question.
+- A blocked question gets a polite reply in Slack (`trace.firewall` is set, the answer is
+  never cached, and the audit log records the route as `firewall:policy_block`). A user
+  past the strike limit is told replies are paused.
+- Eval judges call Groq directly, since they quote attack prompts when grading.
+
 ## Eval results
 
 Auto-updated on every push by `.github/workflows/evals.yml`.

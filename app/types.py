@@ -61,6 +61,7 @@ class Trace:
     abstained: bool = False
     escalated: bool = False
     cache_hit: Optional[str] = None  # 'l1' | 'l2' | 'l3' | None
+    firewall: Optional[str] = None   # LLM Firewall refusal code, if it refused
     latency_ms: int = 0
     cost_usd: float = 0.0
     started_at: datetime = field(default_factory=datetime.utcnow)

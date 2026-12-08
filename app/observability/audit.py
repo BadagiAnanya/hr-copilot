@@ -25,7 +25,7 @@ async def record(trace: Trace, feedback: str | None = None) -> None:
                     [c.id for c in trace.retrieved],
                     json.dumps([asdict(c) for c in trace.citations]),
                     json.dumps([asdict(tc) for tc in trace.tool_calls], default=str),
-                    trace.route,
+                    trace.route or (f"firewall:{trace.firewall}" if trace.firewall else None),
                     trace.latency_ms,
                     feedback,
                 ),
