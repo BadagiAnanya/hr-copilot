@@ -94,7 +94,7 @@ See [`docs/setup.md`](docs/setup.md) for Slack app configuration.
 ## LLM Firewall (optional)
 
 HR Copilot can send every model call through the
-LLM Firewall, a proxy that blocks prompt injection, strips planted
+[LLM Firewall](https://github.com/BadagiAnanya/llm-firewall), a proxy that blocks prompt injection, strips planted
 instructions from retrieved documents, masks personal data in replies, and cuts off
 users who keep attacking. Turn it on with two settings in `.env`:
 
