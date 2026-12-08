@@ -13,6 +13,11 @@ class Settings(BaseSettings):
     router_model: str = "openai/gpt-oss-20b"
     judge_model: str = "openai/gpt-oss-120b"
 
+    # LLM Firewall (optional). When set, model calls go through the firewall,
+    # which holds the Groq key; FIREWALL_KEY is the firewall tenant key.
+    firewall_url: str = ""          # e.g. http://localhost:8080
+    firewall_key: str = ""
+
     # Slack
     slack_bot_token: str = ""
     slack_signing_secret: str = ""

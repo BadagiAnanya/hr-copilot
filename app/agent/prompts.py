@@ -1,6 +1,6 @@
 """Versioned prompts. Bump VERSION whenever you change wording — eval cache keys depend on it."""
 
-VERSION = "2026-10-12-v1"
+VERSION = "2026-12-08-v2"  # v2: context and tool results sent as tool messages
 
 
 ROUTER_SYSTEM = """You are the router for an internal HR assistant.
@@ -34,3 +34,11 @@ If it's urgent, you can also DM the #hr-help channel directly."""
 
 OUT_OF_SCOPE_MESSAGE = """I'm Alex, the internal HR assistant, so I can only help with things like \
 leave, work-from-home, reimbursements, and other HR policies. Is there something along those lines I can help with?"""
+
+
+FIREWALL_BLOCKED_MESSAGE = """I can't help with that request. If you have an HR question, \
+ask it directly and I'll do my best."""
+
+
+FIREWALL_THROTTLED_MESSAGE = """I've paused replies to you for a little while. \
+If you need help now, DM the #hr-help channel."""

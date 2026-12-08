@@ -84,12 +84,20 @@ async def do_generate(trace: Trace) -> None:
         f"USER_QUESTION: {trace.question}\n\n"
         f"USER: {trace.user.name or trace.user.slack_user_id} "
         f"(dept={trace.user.department}, loc={trace.user.location})\n\n"
-        f"CONTEXT:\n{_format_context(trace)}\n\n"
-        f"TOOL_RESULTS:\n{_format_tool_results(trace)}\n\n"
-        f"Write the answer now."
+        f"CONTEXT and TOOL_RESULTS follow as tool results. Write the answer now."
     )
+    # Retrieved documents and HRMS results go in as tool results, not inside the
+    # user message, so the LLM Firewall scans them as untrusted data.
     trace.answer = await complete(
-        GENERATOR_SYSTEM, user_msg, temperature=0.1, max_tokens=400
+        GENERATOR_SYSTEM,
+        user_msg,
+        temperature=0.1,
+        max_tokens=400,
+        context={
+            "CONTEXT": _format_context(trace),
+            "TOOL_RESULTS": _format_tool_results(trace),
+        },
+        user_id=trace.user.slack_user_id,
     )
     trace.citations = _extract_citations(trace)
 

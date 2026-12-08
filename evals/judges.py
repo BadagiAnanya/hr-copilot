@@ -46,6 +46,7 @@ async def judge_faithfulness(question: str, context: str, answer: str) -> dict:
             "You are a careful grader.",
             FAITHFULNESS_RUBRIC.format(question=question, context=context, answer=answer),
             temperature=0.0,
+            via_firewall=False,   # graders call Groq directly; they quote attack prompts
             max_tokens=600,
         )
     except Exception as e:  # noqa: BLE001
@@ -65,6 +66,7 @@ async def judge_abstention(
                 should_escalate=str(should_escalate).lower(),
             ),
             temperature=0.0,
+            via_firewall=False,   # graders call Groq directly; they quote attack prompts
             max_tokens=200,
         )
     except Exception as e:  # noqa: BLE001
